@@ -1,0 +1,22 @@
+[
+  { "keyword": "klinik gigi", "label": "Klinik Gigi" },
+  { "keyword": "klinik kecantikan", "label": "Klinik Kecantikan" },
+  { "keyword": "bengkel mobil", "label": "Bengkel Mobil" },
+  { "keyword": "bengkel motor", "label": "Bengkel Motor" },
+  { "keyword": "toko bangunan", "label": "Toko Bangunan" },
+  { "keyword": "kontraktor renovasi rumah", "label": "Kontraktor Renovasi" },
+  { "keyword": "kantor notaris", "label": "Kantor Notaris" },
+  { "keyword": "kantor akuntan publik", "label": "Kantor Akuntan" },
+  { "keyword": "agen properti", "label": "Agen Properti" },
+  { "keyword": "percetakan", "label": "Percetakan" },
+  { "keyword": "event organizer", "label": "Event Organizer" },
+  { "keyword": "jasa catering", "label": "Catering" },
+  { "keyword": "gym fitness center", "label": "Gym / Fitness" },
+  { "keyword": "sekolah les privat", "label": "Lembaga Kursus / Les" },
+  { "keyword": "rental mobil", "label": "Rental Mobil" },
+  { "keyword": "toko furniture", "label": "Toko Furniture" },
+  { "keyword": "distributor sembako", "label": "Distributor / Grosir" },
+  { "keyword": "jasa laundry", "label": "Laundry" },
+  { "keyword": "apotek", "label": "Apotek" },
+  { "keyword": "travel agent umroh haji", "label": "Travel Agent" }
+]
