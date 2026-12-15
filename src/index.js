@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { searchText } from './placesApi.js';
 import { searchBatch, getApifyCredit } from './apifyApi.js';
 import { isSheetConfigured, syncLeadsToSheet } from './sheetSync.js';
+import { countsAsWebsite } from './websitePlatform.js';
 import { getCached, setCached } from './cache.js';
 import { toCsv } from './csv.js';
 import { loadStore, saveStore, mergeIntoStore } from './store.js';
@@ -55,7 +56,8 @@ function buildQueries(categories, locations) {
 }
 
 function mapPlace(place, q) {
-  const hasWebsite = Boolean(place.websiteUri);
+  // A Tokopedia/Shopee shop link is not a website of their own.
+  const hasWebsite = countsAsWebsite(place.websiteUri);
   return {
     name: place.displayName?.text ?? '',
     category_query: q.category,
