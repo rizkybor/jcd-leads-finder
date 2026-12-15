@@ -68,10 +68,10 @@ export function buildReport(store, { sheetMode = false } = {}) {
       },
       {
         title: 'Prioritas Follow-Up (baru, belum punya website, ulasan terbanyak)',
-        headers: ['Nama Bisnis', 'Kategori', 'Area', 'Telepon', 'WhatsApp', 'Ulasan', 'Link Google Maps'],
+        headers: ['Nama Bisnis', 'Kategori', 'Area', 'Telepon', 'WhatsApp', 'Email', 'Ulasan', 'Link Google Maps'],
         rows: topNoWebsite.map((l) => [
           l.name, l.category_query, l.location_query, sheetMode ? asText(l.phone) || '-' : l.phone || '-',
-          toWhatsAppLink(l.phone), l.review_count || '-', l.maps_url,
+          toWhatsAppLink(l.phone), l.email || '-', l.review_count || '-', l.maps_url,
         ]),
       },
       {

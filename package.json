@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Pencari leads bisnis di Jakarta & Tangerang via Google Places API — fokus bisnis tanpa website untuk prospek jasa JCD.",
+  "description": "Pencari leads bisnis di Jakarta & Tangerang via Google Places API \u2014 fokus bisnis tanpa website untuk prospek jasa JCD.",
   "scripts": {
     "start": "node src/index.js",
     "dry-run": "node src/index.js --dry-run",
     "report": "node src/report.js",
-    "weekly": "node src/index.js && node src/report.js"
+    "weekly": "node src/index.js && node src/report.js",
+    "enrich-emails": "node src/enrich.js",
+    "refresh": "node src/enrich.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5"

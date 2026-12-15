@@ -49,9 +49,16 @@ export function mergeIntoStore(store, rows) {
     const justGotWebsite = existing.has_website === 'TIDAK ADA' && row.has_website === 'ya';
     if (justGotWebsite) nowHasWebsiteIds.push(row.place_id);
 
+    // A run without email lookup (--no-email) keeps the email found earlier.
+    const emailFields = row.email_checked_at ? {} : { email: existing.email ?? '', email_checked_at: existing.email_checked_at };
+    if (!row.site_checked_at) {
+      for (const f of ['site_reachable', 'site_https', 'site_mobile', 'site_checked_at']) emailFields[f] = existing[f];
+    }
+
     store[row.place_id] = {
       ...existing,
       ...row,
+      ...emailFields,
       first_seen: existing.first_seen,
       last_seen: now,
       website_detected_at: justGotWebsite ? now : existing.website_detected_at,

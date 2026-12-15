@@ -3,12 +3,18 @@
 // Google Cloud maupun API key.
 
 export const LEAD_COLUMNS = [
+  { key: 'score', label: 'Skor Prospek' },
+  { key: 'priority', label: 'Prioritas' },
   { key: 'name', label: 'Nama Bisnis' },
   { key: 'category_query', label: 'Kategori' },
   { key: 'location_query', label: 'Area' },
   { key: 'address', label: 'Alamat' },
   { key: 'phone', label: 'Telepon' },
   { key: 'whatsapp', label: 'WhatsApp' },
+  { key: 'email', label: 'Email' },
+  { key: 'website_status', label: 'Status Website' },
+  { key: 'jcd_services', label: 'Rekomendasi Layanan JCD' },
+  { key: 'pitch', label: 'Alasan / Bahan Pitch' },
   { key: 'has_website', label: 'Punya Website' },
   { key: 'website', label: 'URL Website' },
   { key: 'rating', label: 'Rating' },

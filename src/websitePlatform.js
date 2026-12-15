@@ -11,7 +11,9 @@ const PLATFORM_HOSTS = [
   // social
   'instagram.', 'l.instagram.', 'facebook.', 'fb.', 'tiktok.', 'twitter.', 'x.com', 'youtube.', 'linkedin.',
   // link-in-bio / short links
-  'linktr.ee', 'wa.me', 'api.whatsapp.', 'whatsapp.', 'bit.ly', 'goo.gl', 'g.page', 'google.', 'business.site',
+  'linktr.ee', 'taplink.cc', 'lynk.id', 's.id', 'heylink.me', 'bio.link', 'beacons.ai', 'msha.ke', 'wa.me', 'api.whatsapp.', 'whatsapp.', 'bit.ly', 'goo.gl', 'g.page', 'google.', 'business.site', 'wa.link',
+  // free page builders (no own domain)
+  'sites.google.', 'business.google.', 'desty.page', 'contact.page', 'localo.site', 'blogspot.', 'taplink.id', 'linkr.bio', 'carrd.co',
 ];
 
 export function isPlatformUrl(url) {
@@ -28,3 +30,22 @@ export function isPlatformUrl(url) {
 
 /** Does this URL count as the business having its own website? */
 export const countsAsWebsite = (url) => Boolean(url) && !isPlatformUrl(url);
+
+// Friendly names for the "Hanya <platform>" website status.
+const PLATFORM_NAMES = [
+  ['tokopedia', 'Tokopedia'], ['shopee', 'Shopee'], ['shp.ee', 'Shopee'], ['bukalapak', 'Bukalapak'], ['lazada', 'Lazada'],
+  ['blibli', 'Blibli'], ['olx', 'OLX'], ['gofood', 'GoFood'], ['grab', 'GrabFood'],
+  ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['fb.', 'Facebook'], ['tiktok', 'TikTok'], ['twitter', 'X/Twitter'],
+  ['x.com', 'X/Twitter'], ['youtube', 'YouTube'], ['linkedin', 'LinkedIn'],
+  ['linktr.ee', 'Linktree'], ['taplink', 'Taplink'], ['lynk.id', 'Lynk.id'], ['s.id', 's.id'], ['heylink', 'Heylink'],
+  ['bio.link', 'Bio.link'], ['beacons', 'Beacons'], ['msha.ke', 'Milkshake'], ['linkr.bio', 'Linkr'], ['carrd', 'Carrd'],
+  ['wa.me', 'WhatsApp'], ['wa.link', 'WhatsApp'], ['whatsapp', 'WhatsApp'], ['bit.ly', 'link Bitly'],
+  ['sites.google', 'Google Sites'], ['business.google', 'Google Business Profile'], ['business.site', 'Google Business Profile'],
+  ['g.page', 'Google Maps'], ['goo.gl', 'Google Maps'], ['google.', 'Google'], ['desty.page', 'Desty Page'],
+  ['contact.page', 'Contact.page'], ['localo.site', 'Localo'], ['blogspot', 'Blogspot'],
+];
+
+export function platformName(url) {
+  const u = String(url || '').toLowerCase();
+  return PLATFORM_NAMES.find(([key]) => u.includes(key))?.[1] || 'platform lain';
+}

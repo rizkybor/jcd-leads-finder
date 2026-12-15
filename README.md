@@ -8,6 +8,28 @@ Scraping halaman Google Maps (lewat Selenium/Puppeteer, HTML parsing, dsb) melan
 
 Konsekuensinya: **ini bukan gratis tak terbatas** — tiap pencarian menagih biaya ke akun Google Cloud Anda. Tool ini punya **pengaman otomatis** supaya tidak pernah lewat dari kuota gratis bulanan (lihat bagian "Kuota Gratis & Pengaman Biaya" di bawah) — kalau Anda hanya mau pakai yang gratis, biarkan pengaman ini aktif (default-nya memang begitu).
 
+## Output Disesuaikan untuk Bisnis JCD
+
+Setiap hasil pencarian otomatis **disaring dan dinilai** sesuai kebutuhan PT Jendela Cakra Digital (layanan dari Rate Card: Lanspage, Compro Lite/Compro, E-Catalogue, Recreative, Engine/SEO, Flow/Smart chat commerce WhatsApp, Core, Setup).
+
+**Dikecualikan** (ditulis ke file terpisah `...-dikecualikan.csv` beserta alasannya):
+- Di luar area target (alamat tidak di Jakarta/Tangerang; mis. hasil nyasar dari Medan/Padang).
+- Cabang jaringan/brand besar (K-24, Kimia Farma, Mitra10, FDC, Ray White, dll., atau website yang sama dipakai >= 3 cabang): keputusan beli ada di kantor pusat.
+- Tutup permanen/sementara, atau tanpa kontak sama sekali.
+
+**Kolom tambahan di CSV prospek** (urut dari skor tertinggi):
+- **Skor Prospek** (0-100) & **Prioritas** (Tinggi/Sedang/Rendah): seberapa butuh (status website) x seberapa mampu/aktif (jumlah ulasan, rating) x seberapa mudah dihubungi (WhatsApp, email) x bobot kategori.
+- **Status Website**: Belum punya website · Hanya Instagram/Tokopedia/Linktree/... · Website tidak bisa diakses · Website perlu perbaikan (belum HTTPS / tidak mobile-friendly) · Website sudah baik.
+- **Rekomendasi Layanan JCD** & **Alasan / Bahan Pitch**: layanan yang paling cocok ditawarkan dan kalimat pembuka untuk sales.
+
+Aturan bisa diubah tanpa menyentuh kode: area & daftar brand di `config/targeting.json`; layanan, bahan pitch & bobot per kategori di `config/categories.json`.
+
+Memproses ulang data yang sudah ada (cek website/email yang belum dicek, saring & nilai ulang) **tanpa memakai kredit Apify**:
+
+```bash
+npm run refresh
+```
+
 ## Sumber Data: Apify (gratis) atau Google Places API
 
 Tool ini bisa mengambil data dari dua sumber, dipilih lewat `LEADS_PROVIDER` di `.env` (atau `--provider=apify|google`):
@@ -72,11 +94,16 @@ node src/index.js --limit=10
 
 # hasil akhir cuma yang belum punya website
 node src/index.js --only-no-website
+
+# lewati pencarian email (lebih cepat)
+node src/index.js --no-email
 ```
+
+**Email**: Google Maps tidak menyimpan email, jadi tool membuka website tiap lead (halaman utama + maks. 2 halaman kontak) dan mengambil email yang tercantum. Gratis, tanpa layanan pihak ketiga. Hanya lead yang punya website sendiri yang bisa ditemukan emailnya; link marketplace/media sosial/link-in-bio dilewati. Website yang sudah pernah dicek diingat di `known-leads.json`, jadi run berikutnya hanya mengecek website baru. Run pertama bisa makan beberapa menit.
 
 Hasil disimpan sebagai CSV di `output/leads-<timestamp>.csv`, sudah diurutkan: bisnis **tanpa website** muncul paling atas (prioritas follow-up tertinggi), lalu diurutkan dari jumlah ulasan terbanyak (biasanya bisnis yang lebih mapan/aktif).
 
-Kolom di CSV: Nama Bisnis, Kategori, Area, Alamat, Telepon, Punya Website (ya/TIDAK ADA), URL Website, Rating, Jumlah Ulasan, Status Bisnis, Link Google Maps, Place ID.
+Kolom di CSV: Nama Bisnis, Kategori, Area, Alamat, Telepon, Email, Punya Website (ya/TIDAK ADA), URL Website, Rating, Jumlah Ulasan, Status Bisnis, Link Google Maps, Place ID.
 
 File CSV ini bisa langsung di-upload ke backoffice HRIS: menu **Pencari Leads → Upload CSV**. Upload ulang aman: lead dicocokkan lewat Place ID, jadi tidak dobel, dan status follow-up di backoffice tidak tertimpa.
 

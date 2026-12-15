@@ -1,22 +1,202 @@
 [
-  { "keyword": "klinik gigi", "label": "Klinik Gigi" },
-  { "keyword": "klinik kecantikan", "label": "Klinik Kecantikan" },
-  { "keyword": "bengkel mobil", "label": "Bengkel Mobil" },
-  { "keyword": "bengkel motor", "label": "Bengkel Motor" },
-  { "keyword": "toko bangunan", "label": "Toko Bangunan" },
-  { "keyword": "kontraktor renovasi rumah", "label": "Kontraktor Renovasi" },
-  { "keyword": "kantor notaris", "label": "Kantor Notaris" },
-  { "keyword": "kantor akuntan publik", "label": "Kantor Akuntan" },
-  { "keyword": "agen properti", "label": "Agen Properti" },
-  { "keyword": "percetakan", "label": "Percetakan" },
-  { "keyword": "event organizer", "label": "Event Organizer" },
-  { "keyword": "jasa catering", "label": "Catering" },
-  { "keyword": "gym fitness center", "label": "Gym / Fitness" },
-  { "keyword": "sekolah les privat", "label": "Lembaga Kursus / Les" },
-  { "keyword": "rental mobil", "label": "Rental Mobil" },
-  { "keyword": "toko furniture", "label": "Toko Furniture" },
-  { "keyword": "distributor sembako", "label": "Distributor / Grosir" },
-  { "keyword": "jasa laundry", "label": "Laundry" },
-  { "keyword": "apotek", "label": "Apotek" },
-  { "keyword": "travel agent umroh haji", "label": "Travel Agent" }
+  {
+    "keyword": "klinik gigi",
+    "label": "Klinik Gigi",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Flow (booking via WhatsApp)"
+    ],
+    "pitch": "Calon pasien bisa lihat layanan, dokter & jadwal, lalu booking otomatis lewat WhatsApp.",
+    "weight": 10
+  },
+  {
+    "keyword": "klinik kecantikan",
+    "label": "Klinik Kecantikan",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Flow (booking & promo via WhatsApp)"
+    ],
+    "pitch": "Katalog treatment & promo, booking dan konsultasi otomatis via WhatsApp.",
+    "weight": 10
+  },
+  {
+    "keyword": "bengkel mobil",
+    "label": "Bengkel Mobil",
+    "services": [
+      "JCD Lanspage",
+      "JCD Flow (booking servis)"
+    ],
+    "pitch": "Booking servis & tanya estimasi biaya via WhatsApp; muncul saat orang cari bengkel terdekat.",
+    "weight": 5
+  },
+  {
+    "keyword": "bengkel motor",
+    "label": "Bengkel Motor",
+    "services": [
+      "JCD Lanspage",
+      "JCD Flow (booking servis)"
+    ],
+    "pitch": "Booking servis via WhatsApp & info layanan/harga.",
+    "weight": 3
+  },
+  {
+    "keyword": "toko bangunan",
+    "label": "Toko Bangunan",
+    "services": [
+      "JCD E-Catalogue",
+      "JCD Flow (order via WhatsApp)"
+    ],
+    "pitch": "Katalog material + harga yang bisa dicek pelanggan/kontraktor, order langsung via WhatsApp.",
+    "weight": 8
+  },
+  {
+    "keyword": "kontraktor renovasi rumah",
+    "label": "Kontraktor Renovasi",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Engine (SEO lokal)"
+    ],
+    "pitch": "Portofolio proyek & testimoni untuk meyakinkan klien bernilai besar; SEO \"renovasi rumah <area>\".",
+    "weight": 10
+  },
+  {
+    "keyword": "kantor notaris",
+    "label": "Kantor Notaris",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Core (portal status berkas klien)"
+    ],
+    "pitch": "Profil kantor & daftar layanan; portal agar klien bisa memantau status berkas.",
+    "weight": 8
+  },
+  {
+    "keyword": "kantor akuntan publik",
+    "label": "Kantor Akuntan",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Core (portal klien)"
+    ],
+    "pitch": "Profil KAP & layanan, portal pertukaran dokumen klien yang aman.",
+    "weight": 8
+  },
+  {
+    "keyword": "agen properti",
+    "label": "Agen Properti",
+    "services": [
+      "JCD E-Catalogue (listing properti)",
+      "JCD Engine (SEO lokal)"
+    ],
+    "pitch": "Listing properti dengan filter lokasi/harga dan SEO lokal untuk menjaring pembeli.",
+    "weight": 10
+  },
+  {
+    "keyword": "percetakan",
+    "label": "Percetakan",
+    "services": [
+      "JCD E-Catalogue",
+      "JCD Flow (order & kirim file via WhatsApp)"
+    ],
+    "pitch": "Katalog produk cetak + harga, order & kirim file desain otomatis via WhatsApp.",
+    "weight": 6
+  },
+  {
+    "keyword": "event organizer",
+    "label": "Event Organizer",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Lanspage (paket acara)"
+    ],
+    "pitch": "Portofolio acara & paket harga untuk meyakinkan klien korporat.",
+    "weight": 8
+  },
+  {
+    "keyword": "jasa catering",
+    "label": "Catering",
+    "services": [
+      "JCD Lanspage",
+      "JCD Flow (order via WhatsApp)"
+    ],
+    "pitch": "Menu & paket harga, pemesanan otomatis lewat WhatsApp.",
+    "weight": 5
+  },
+  {
+    "keyword": "gym fitness center",
+    "label": "Gym / Fitness",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Core (sistem membership)"
+    ],
+    "pitch": "Info kelas & paket, sistem membership dan check-in member.",
+    "weight": 6
+  },
+  {
+    "keyword": "sekolah les privat",
+    "label": "Lembaga Kursus / Les",
+    "services": [
+      "JCD Compro Lite",
+      "JCD Core (pendaftaran siswa)"
+    ],
+    "pitch": "Info program & pendaftaran siswa online, jadwal dan pembayaran.",
+    "weight": 6
+  },
+  {
+    "keyword": "rental mobil",
+    "label": "Rental Mobil",
+    "services": [
+      "JCD Lanspage",
+      "JCD Flow (booking armada)"
+    ],
+    "pitch": "Daftar armada & harga, booking otomatis via WhatsApp.",
+    "weight": 6
+  },
+  {
+    "keyword": "toko furniture",
+    "label": "Toko Furniture",
+    "services": [
+      "JCD E-Catalogue",
+      "JCD Commerce"
+    ],
+    "pitch": "Katalog produk dengan foto & harga, order via WhatsApp atau toko online sendiri.",
+    "weight": 8
+  },
+  {
+    "keyword": "distributor sembako",
+    "label": "Distributor / Grosir",
+    "services": [
+      "JCD E-Catalogue",
+      "JCD Core (sistem order & stok)"
+    ],
+    "pitch": "Katalog untuk reseller + sistem pemesanan & stok.",
+    "weight": 6
+  },
+  {
+    "keyword": "jasa laundry",
+    "label": "Laundry",
+    "services": [
+      "JCD Lanspage",
+      "JCD Flow (order antar-jemput)"
+    ],
+    "pitch": "Order antar-jemput & cek status cucian via WhatsApp.",
+    "weight": 2
+  },
+  {
+    "keyword": "apotek",
+    "label": "Apotek",
+    "services": [
+      "JCD Lanspage",
+      "JCD Flow (pesan obat via WhatsApp)"
+    ],
+    "pitch": "Tanya stok & pesan obat via WhatsApp.",
+    "weight": 2
+  },
+  {
+    "keyword": "travel agent umroh haji",
+    "label": "Travel Agent",
+    "services": [
+      "JCD Compro",
+      "JCD Engine (SEO)"
+    ],
+    "pitch": "Paket umroh/haji lengkap dengan jadwal, harga & legalitas PPIU untuk kepercayaan jamaah; SEO.",
+    "weight": 10
+  }
 ]

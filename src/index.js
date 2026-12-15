@@ -1,20 +1,20 @@
 import 'dotenv/config';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { searchText } from './placesApi.js';
 import { searchBatch, getApifyCredit } from './apifyApi.js';
 import { isSheetConfigured, syncLeadsToSheet } from './sheetSync.js';
 import { countsAsWebsite } from './websitePlatform.js';
+import { addEmails, writeQualifiedOutputs } from './leadsOutput.js';
 import { getCached, setCached } from './cache.js';
-import { toCsv } from './csv.js';
 import { loadStore, saveStore, mergeIntoStore } from './store.js';
 import { canSpend, recordSpend, getUsageSummary, FREE_MONTHLY_CAP } from './usageGuard.js';
 
 const CONFIG_DIR = new URL('../config/', import.meta.url).pathname;
-const OUTPUT_DIR = new URL('../output/', import.meta.url).pathname;
 
 const args = process.argv.slice(2);
 const isDryRun = args.includes('--dry-run');
 const onlyNoWebsite = args.includes('--only-no-website');
+const skipEmail = args.includes('--no-email');
 const limitArg = args.find((a) => a.startsWith('--limit='));
 const limit = limitArg ? Number(limitArg.split('=')[1]) : undefined;
 const providerArg = args.find((a) => a.startsWith('--provider='));
@@ -64,6 +64,7 @@ function mapPlace(place, q) {
     location_query: q.location,
     address: place.formattedAddress ?? '',
     phone: place.nationalPhoneNumber ?? '',
+    email: '',
     website: place.websiteUri ?? '',
     has_website: hasWebsite ? 'ya' : 'TIDAK ADA',
     rating: place.rating ?? '',
@@ -238,39 +239,15 @@ async function main() {
   if (stoppedEarly === null) return;
 
   let rows = Array.from(resultsByPlaceId.values());
+
+  if (!skipEmail) await addEmails(rows);
   if (onlyNoWebsite) {
     rows = rows.filter((r) => r.has_website === 'TIDAK ADA');
   }
 
-  // prioritaskan yang belum punya website di bagian atas file
-  rows.sort((a, b) => {
-    if (a.has_website === b.has_website) return (b.review_count || 0) - (a.review_count || 0);
-    return a.has_website === 'TIDAK ADA' ? -1 : 1;
-  });
-
-  const columns = [
-    { key: 'name', label: 'Nama Bisnis' },
-    { key: 'category_query', label: 'Kategori' },
-    { key: 'location_query', label: 'Area' },
-    { key: 'address', label: 'Alamat' },
-    { key: 'phone', label: 'Telepon' },
-    { key: 'has_website', label: 'Punya Website' },
-    { key: 'website', label: 'URL Website' },
-    { key: 'rating', label: 'Rating' },
-    { key: 'review_count', label: 'Jumlah Ulasan' },
-    { key: 'business_status', label: 'Status Bisnis' },
-    { key: 'maps_url', label: 'Link Google Maps' },
-    { key: 'place_id', label: 'Place ID' },
-  ];
-
-  await mkdir(OUTPUT_DIR, { recursive: true });
-  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const outFile = `${OUTPUT_DIR}leads-${stamp}.csv`;
-  await writeFile(outFile, toCsv(rows, columns), 'utf-8');
-
-  const noWebsiteCount = rows.filter((r) => r.has_website === 'TIDAK ADA').length;
-  console.log(`\n${stoppedEarly ? 'Berhenti lebih awal (kuota/kredit gratis habis), tapi' : 'Selesai.'} ${rows.length} leads unik disimpan ke:\n  ${outFile}`);
-  console.log(`${noWebsiteCount} di antaranya BELUM punya website — prioritas utama untuk di-follow-up.`);
+  console.log(`\n${stoppedEarly ? 'Berhenti lebih awal (kuota/kredit gratis habis).' : 'Pencarian selesai.'} ${rows.length} leads unik ditemukan.`);
+  // Saring & nilai sesuai kebutuhan JCD (config/targeting.json + categories.json).
+  const { relevant } = await writeQualifiedOutputs(rows);
 
   if (provider === 'google') {
     const usageAfter = await getUsageSummary();
@@ -295,7 +272,9 @@ async function main() {
     if (isSheetConfigured()) {
       process.stdout.write('\nMengirim leads ke Google Sheet... ');
       try {
-        const res = await syncLeadsToSheet(store);
+        // Hanya prospek relevan yang dikirim ke Sheet.
+        const relevantIds = new Set(relevant.map((r) => r.place_id));
+        const res = await syncLeadsToSheet(Object.fromEntries(Object.entries(store).filter(([id]) => relevantIds.has(id)).map(([id, l]) => [id, { ...l, ...relevant.find((r) => r.place_id === id) }])));
         console.log(`selesai (${res.added} baru, ${res.updated} diperbarui, total ${res.total} baris).`);
       } catch (err) {
         console.log(`GAGAL: ${err.message}`);
